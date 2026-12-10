@@ -24,6 +24,30 @@
           "value": "这条猜想给出两个关联平方数与三角数的数列对应项的最大公约数。下标的奇偶性决定该公约数取相应的佩尔数还是伴随佩尔数。"
         }
       },
+      "review": {
+        "boundary_cases": "Index zero supplies base terms for the recurrences. The first permitted index is one and the first permitted even index is two.",
+        "correspondence": {
+          "conclusion": "Nat.gcd of the A001108 and A001109 expressions equals the A084068 expression. Symmetry of equality accounts for the order of the sides in the quoted formula.",
+          "correspondence": "The source, bilingual text and Lean share the same index and parity test. Commutativity identifies the two factor orders in the A001109 product.",
+          "definitions": "The Pell and companion Pell sequences start with (0,1) and (1,1) and use the same second-order recurrence. The OEIS identifications give two parity formulas and one termwise product.",
+          "hypotheses": "Every integer index at least one is included. Lean uses n : Nat and 1 ≤ n for the same domain.",
+          "reviewer": "site-review-kgOPevokczfZoD4-Z9f1_juRcdF6e-2wtTgcNOAmlDk",
+          "scope": "The target covers the complete gcd conjecture on all positive indices. Song’s first-occurrence conjecture and Bala’s floor and ceiling characterization are independent questions.",
+          "source_statement": "The last FORMULA line of OEIS A084068 asserts that A084068(n) equals the gcd of A001108(n) and A001109(n). The OFFSET sets the first index to one."
+        },
+        "dependencies": "The target imports Mathlib for Nat.gcd and defines both recurrences locally. The OEIS sources provide the sequence identifications. The solution imports the pinned Trureturing module.",
+        "domains": "The local recurrences use natural indices and natural values. The gcd is in the naturals and the goal ranges over positive indices.",
+        "evidence": {
+          "audit_sha256": "1947d822d7d120667d78663fa990532d831d6b25d83c44f881e04845dfcbdb41",
+          "owner_pull_request": 1,
+          "proposal_sha256": "81da3a22660a1367bf9cb7f3ef2039aec46b7505899491e787f6867a95e6466e"
+        },
+        "nonvacuity": "The hypothesis holds at one and two, yielding the gcd instances gcd(1,1)=1 and gcd(8,6)=2.",
+        "preparer": "site-publication-f2a51d8b10aab27e9795e1104074f10b4e029ed8",
+        "reviewer": "site-review-kgOPevokczfZoD4-Z9f1_juRcdF6e-2wtTgcNOAmlDk",
+        "source_sha256": "fe33c7d36984c7c0c34ac79959259e928e85517186eff4df6b2b4305180d0f86",
+        "target_digest": "f0de54c318fd3fe021e699acc6ebf9406ce415a66f39f8f1a21ca432752195d4"
+      },
       "source": {
         "authors": [
           "Joseph A. Stocke"
@@ -34,7 +58,7 @@
         "revision": "f2a51d8b10aab27e9795e1104074f10b4e029ed8",
         "sha256": "fe33c7d36984c7c0c34ac79959259e928e85517186eff4df6b2b4305180d0f86"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f0de54c318fd3fe021e699acc6ebf9406ce415a66f39f8f1a21ca432752195d4"
     }
   }
