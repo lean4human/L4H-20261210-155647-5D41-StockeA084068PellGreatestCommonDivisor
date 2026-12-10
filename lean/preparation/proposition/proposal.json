@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $P_n$ be the Pell numbers (A000129) and $Q_n$ the companion Pell numbers (A001333), with initial values\n$$P_0=0,\\quad P_1=1,\\qquad Q_0=Q_1=1.$$\nFor every natural number $n$, both sequences satisfy\n$$R_{n+2}=2R_{n+1}+R_n.$$",
+      "id": "pell-recurrence",
+      "lean_fragment": "def a084068Pell : Nat → Nat\n  | 0 => 0\n  | 1 => 1\n  | n + 2 => 2 * a084068Pell (n + 1) + a084068Pell n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P_n$ be the Pell numbers (A000129) and $Q_n$ the companion Pell numbers (A001333), with initial values\n$$P_0=0,\\quad P_1=1,\\qquad Q_0=Q_1=1.$$\nFor every natural number $n$, both sequences satisfy\n$$R_{n+2}=2R_{n+1}+R_n.$$",
+      "id": "companion-pell-recurrence",
+      "lean_fragment": "def a084068CompanionPell : Nat → Nat\n  | 0 => 1\n  | 1 => 1\n  | n + 2 => 2 * a084068CompanionPell (n + 1) + a084068CompanionPell n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$, $b(n)$ and $c(n)$ be the terms at index $n$ of OEIS A084068, A001108 and A001109, respectively. Prove that\n$$\\gcd(b(n),c(n))=a(n) \\qquad \\text{for every integer } n\\ge 1.$$",
+      "id": "positive-index",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : Nat, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)&=\\begin{cases}P_n&\\text{if }2\\mid n,\\\\ Q_n&\\text{otherwise},\\end{cases}\\\\",
+      "id": "a084068-value",
+      "lean_fragment": "    (if 2 ∣ n then a084068Pell n else a084068CompanionPell n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "b(n)&=\\begin{cases}2P_n^2&\\text{if }2\\mid n,\\\\ Q_n^2&\\text{otherwise},\\end{cases}\\\\",
+      "id": "a001108-value",
+      "lean_fragment": "      (if 2 ∣ n then 2 * a084068Pell n ^ 2 else a084068CompanionPell n ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "c(n)&=P_nQ_n.",
+      "id": "a001109-value",
+      "lean_fragment": "      (a084068Pell n * a084068CompanionPell n) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$, $b(n)$ and $c(n)$ be the terms at index $n$ of OEIS A084068, A001108 and A001109, respectively. Prove that\n$$\\gcd(b(n),c(n))=a(n) \\qquad \\text{for every integer } n\\ge 1.$$",
+      "id": "gcd-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : Nat, 1 ≤ n →\n    Nat.gcd\n      (if 2 ∣ n then 2 * a084068Pell n ^ 2 else a084068CompanionPell n ^ 2)\n      (a084068Pell n * a084068CompanionPell n) =\n    (if 2 ∣ n then a084068Pell n else a084068CompanionPell n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f2a51d8b10aab27e9795e1104074f10b4e029ed8",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target represents the three OEIS terms using Pell and companion Pell recurrences and states the equality at every positive index.",
+      "credit": "Joseph A. Stocke proposed the equality in OEIS A084068 on July 28, 2025. R. J. Mathar, Darin Stephenson, Alan Koch and Lekraj Beedassy supplied the sequence formulas. Jon E. Schoenfield edited the product formula. Trureturing’s pell_companion_gcd proves the normalized equality.",
+      "motivation": "The conjecture determines the greatest common divisor of corresponding terms of two sequences relating triangular numbers and squares. The index parity determines the Pell formula for the divisor.",
+      "statement": "Let $a(n)$, $b(n)$ and $c(n)$ be the terms at index $n$ of OEIS A084068, A001108 and A001109, respectively. Prove that\n$$\\gcd(b(n),c(n))=a(n) \\qquad \\text{for every integer } n\\ge 1.$$",
+      "title": "Stocke’s OEIS A084068 greatest common divisor conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 用佩尔数和伴随佩尔数的递推表示三个 OEIS 数列的对应项，并在每个正整数下标陈述该等式。",
+      "credit": "Joseph A. Stocke 于 2025 年 7 月 28 日在 OEIS A084068 提出猜想。数列公式分别由 R. J. Mathar、Darin Stephenson 与 Alan Koch、Lekraj Beedassy 提供，其中乘积公式由 Jon E. Schoenfield 编辑。Trureturing 的 pell_companion_gcd 证明归一化后的等式。",
+      "motivation": "这条猜想确定了两个关联平方数与三角数的数列对应项的最大公约数。该公约数的精确值由下标的奇偶性及相应的佩尔数或伴随佩尔数给出。",
+      "statement": "设 $a(n)$、$b(n)$ 和 $c(n)$ 分别为 OEIS A084068、A001108 和 A001109 在下标 $n$ 处的项。证明对每个整数 $n\\ge 1$，都有\n$$\\gcd(b(n),c(n))=a(n).$$",
+      "title": "Stocke 的 OEIS A084068 最大公约数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-155647-5D41-StockeA084068PellGreatestCommonDivisor",
+  "review_scope": {
+    "boundary_cases": "Index zero supplies base terms for the recurrences. The first permitted index is one and the first permitted even index is two.",
+    "correspondence": {
+      "conclusion": "Nat.gcd of the A001108 and A001109 expressions equals the A084068 expression. Symmetry of equality accounts for the order of the sides in the quoted formula.",
+      "correspondence": "The source, bilingual text and Lean share the same index and parity test. Commutativity identifies the two factor orders in the A001109 product.",
+      "definitions": "The Pell and companion Pell sequences start with (0,1) and (1,1) and use the same second-order recurrence. The OEIS identifications give two parity formulas and one termwise product.",
+      "hypotheses": "Every integer index at least one is included. Lean uses n : Nat and 1 ≤ n for the same domain.",
+      "reviewer": "site-review-kgOPevokczfZoD4-Z9f1_juRcdF6e-2wtTgcNOAmlDk",
+      "scope": "The target covers the complete gcd conjecture on all positive indices. Song’s first-occurrence conjecture and Bala’s floor and ceiling characterization are independent questions.",
+      "source_statement": "The last FORMULA line of OEIS A084068 asserts that A084068(n) equals the gcd of A001108(n) and A001109(n). The OFFSET sets the first index to one."
+    },
+    "dependencies": "The target imports Mathlib for Nat.gcd and defines both recurrences locally. The OEIS sources provide the sequence identifications. The solution imports the pinned Trureturing module.",
+    "domains": "The local recurrences use natural indices and natural values. The gcd is in the naturals and the goal ranges over positive indices.",
+    "nonvacuity": "The hypothesis holds at one and two, yielding the gcd instances gcd(1,1)=1 and gcd(8,6)=2.",
+    "preparer": "site-publication-f2a51d8b10aab27e9795e1104074f10b4e029ed8",
+    "reviewer": "site-review-kgOPevokczfZoD4-Z9f1_juRcdF6e-2wtTgcNOAmlDk",
+    "source_sha256": "fe33c7d36984c7c0c34ac79959259e928e85517186eff4df6b2b4305180d0f86",
+    "target_digest": "f0de54c318fd3fe021e699acc6ebf9406ce415a66f39f8f1a21ca432752195d4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joseph A. Stocke"
+    ],
+    "locator": "FORMULA (%F), final line, “Conjecture: a(n) = gcd(A001108(n), A001109(n)).” OFFSET (%O) gives starting index 1.",
+    "path": "README.md",
+    "prior_credit": "Joseph A. Stocke posed the gcd equality on July 28, 2025. R. J. Mathar’s A084068 formula, Darin Stephenson and Alan Koch’s A001108 formula, and Lekraj Beedassy’s A001109 formula edited by Jon E. Schoenfield identify the sequences with the Pell expressions used in Lean. The Trureturing theorem pell_companion_gcd proves the normalized equality for every natural index.",
+    "revision": "f2a51d8b10aab27e9795e1104074f10b4e029ed8",
+    "sha256": "fe33c7d36984c7c0c34ac79959259e928e85517186eff4df6b2b4305180d0f86"
+  },
+  "source_digest": "fe33c7d36984c7c0c34ac79959259e928e85517186eff4df6b2b4305180d0f86",
+  "sources": {
+    "README.md": {
+      "sha256": "fe33c7d36984c7c0c34ac79959259e928e85517186eff4df6b2b4305180d0f86"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef a084068Pell : Nat → Nat\n  | 0 => 0\n  | 1 => 1\n  | n + 2 => 2 * a084068Pell (n + 1) + a084068Pell n\n\ndef a084068CompanionPell : Nat → Nat\n  | 0 => 1\n  | 1 => 1\n  | n + 2 => 2 * a084068CompanionPell (n + 1) + a084068CompanionPell n\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : Nat, 1 ≤ n →\n    Nat.gcd\n      (if 2 ∣ n then 2 * a084068Pell n ^ 2 else a084068CompanionPell n ^ 2)\n      (a084068Pell n * a084068CompanionPell n) =\n    (if 2 ∣ n then a084068Pell n else a084068CompanionPell n)\n",
+    "state": "preparing",
+    "target_digest": "f0de54c318fd3fe021e699acc6ebf9406ce415a66f39f8f1a21ca432752195d4"
+  },
+  "target_id": "proposition"
+}

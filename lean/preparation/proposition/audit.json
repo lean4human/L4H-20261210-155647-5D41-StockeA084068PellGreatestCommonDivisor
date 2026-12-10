@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The base equations fix P(0)=0 and P(1)=1. The recurrence gives P(2)=2.",
+      "clause": "pell-recurrence",
+      "conclusion": "The value at n plus two equals twice the value at n plus one plus the value at n.",
+      "definitions": "A000129 is represented by a084068Pell, a natural-valued sequence beginning at zero and one.",
+      "dependencies": "The Mathar line links the A000129 entry, whose description gives the same Pell bases and recurrence.",
+      "hypotheses": "At natural n the recursion uses two predecessor values at n and n plus one.",
+      "nonvacuity": "The two bases and recurrence determine concrete values used at the first two positive indices.",
+      "quantifiers": "Both the recurrence and its Lean equations use every natural index n with two separate base cases.",
+      "scope_and_credit": "The recurrence is for the classical Pell sequence. R. J. Mathar identifies its even terms with A084068.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two equal base values Q(0)=Q(1)=1 imply Q(2)=3 by the recurrence at zero.",
+      "clause": "companion-pell-recurrence",
+      "conclusion": "At n plus two the companion value is twice the value at n plus one plus the value at n.",
+      "definitions": "A001333 is represented by a084068CompanionPell. It takes natural values and starts with two ones.",
+      "dependencies": "The archive records the companion Pell recurrence, which appears in the pinned Lean definition Q at lines 32–35.",
+      "hypotheses": "The recurrence applies at natural n including zero, where the preceding values are the two base terms.",
+      "nonvacuity": "The recurrence yields Q(1)=1 and Q(2)=3, actual companion values for the target inputs.",
+      "quantifiers": "The companion recurrence is indexed by every natural n and has equations at zero and one.",
+      "scope_and_credit": "Mathar’s odd-index identification in A084068 uses the companion Pell sequence A001333.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first admitted index is one. Zero still supplies data for both recurring sequences.",
+      "clause": "positive-index",
+      "conclusion": "Every positive integer corresponds to a permitted natural n at which the implication demands the equality.",
+      "definitions": "One common n indexes A084068, A001108 and A001109 through the two local recurrences.",
+      "dependencies": "The archived OEIS OFFSET occurs at HTML line 184. The common index occurs in the Stocke formula at line 314.",
+      "hypotheses": "The OFFSET in A084068 sets the first index to one. The Lean hypothesis requires exactly 1 ≤ n.",
+      "nonvacuity": "Indices one and two satisfy the hypothesis, so the odd and even cases are both represented.",
+      "quantifiers": "The statement ranges over all integers at least one. Lean uses all natural n subject to 1 ≤ n.",
+      "scope_and_credit": "The positive-index domain belongs to Stocke’s July 28, 2025 conjecture as indexed in OEIS A084068.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index one the right side is Q(1)=1. At index two it is P(2)=2.",
+      "clause": "a084068-value",
+      "conclusion": "The right side of the gcd equality is the piecewise expression for A084068(n).",
+      "definitions": "At even n the chosen term is P(n). At odd n the chosen term is Q(n).",
+      "dependencies": "The two local recurrences and the Mathar identification at HTML line 312 determine the A084068 expression.",
+      "hypotheses": "Under the common index restriction, the divisibility predicate 2 ∣ n detects exactly the even branch.",
+      "nonvacuity": "The first two positive indices meet the hypothesis and realize both conditional expressions.",
+      "quantifiers": "At every positive n, both formulations select the A084068 value according to the parity of n.",
+      "scope_and_credit": "R. J. Mathar supplied the parity formula on October 15, 2021. Stocke later proposed the gcd equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index one this gives Q(1) squared equal to one. At index two it gives twice P(2) squared equal to eight.",
+      "clause": "a001108-value",
+      "conclusion": "The first Lean gcd argument represents A001108(n), with the factor two outside the even square.",
+      "definitions": "The even value is twice the square of P(n). The odd value is the square of Q(n).",
+      "dependencies": "The fixed bibliography at lines 28–30 locates the parity formula in the Stephenson–Koch A001108 comment.",
+      "hypotheses": "The first input is evaluated under the same positive-index hypothesis and the test 2 ∣ n.",
+      "nonvacuity": "Indices one and two are admissible and give actual inputs from each branch of the definition.",
+      "quantifiers": "At each positive n the first gcd input follows the parity of that same n.",
+      "scope_and_credit": "Darin Stephenson and Alan Koch supply the A001108 formula used in the first argument of Stocke’s equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The product at index one is one times one. The product at index two is two times three.",
+      "clause": "a001109-value",
+      "conclusion": "The second Lean gcd argument represents the termwise product that gives A001109(n).",
+      "definitions": "The factors are P(n) and Q(n). The cited order Q(n)P(n) gives the same natural product.",
+      "dependencies": "The Beedassy formula edited by Schoenfield is recorded in the fixed bibliography at lines 31–32 and natural multiplication is commutative.",
+      "hypotheses": "The common positive-index condition applies to the product for both odd and even indices.",
+      "nonvacuity": "At the first two admissible indices, the second gcd input takes concrete values one and six.",
+      "quantifiers": "For every positive n, both factors in the second gcd input are evaluated at n.",
+      "scope_and_credit": "Lekraj Beedassy supplied the product formula, edited by Jon E. Schoenfield on May 4, 2014.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target starts at n equal to one. The fixed upstream theorem additionally covers the recurrence base index zero.",
+      "clause": "gcd-equality",
+      "conclusion": "The source places a(n) on the left and Lean places the gcd on the left. Equality is symmetric.",
+      "definitions": "The first argument represents A001108(n), the second represents A001109(n), and the right side represents A084068(n).",
+      "dependencies": "Mathlib provides Nat.gcd. The OEIS identifications account for its two arguments and the result, and the reference solution applies the fixed Lean declaration.",
+      "hypotheses": "The implication uses the source’s positive-index restriction and covers both parities of n.",
+      "nonvacuity": "At n equal to one the inputs and output are all one. At n equal to two the expression reads gcd(8,6)=2.",
+      "quantifiers": "One universally quantified n satisfying 1 ≤ n indexes both gcd arguments and the resulting A084068 term.",
+      "scope_and_credit": "Joseph A. Stocke proposed the equality. Trureturing’s pell_companion_gcd proves its normalized form for every natural index.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "81da3a22660a1367bf9cb7f3ef2039aec46b7505899491e787f6867a95e6466e",
+  "repository": "lean4human/L4H-20261210-155647-5D41-StockeA084068PellGreatestCommonDivisor",
+  "reviewer_operation": "site-review-kgOPevokczfZoD4-Z9f1_juRcdF6e-2wtTgcNOAmlDk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit covers both recurrences with their initial values, the source index restriction, each of the three sequence identifications and the exact gcd equality. The translated statements and the frozen Lean goal use the same positive index throughout. Song’s first-occurrence conjecture and Bala’s floor and ceiling characterization have separate conclusions and original locators.",
+  "source_digest": "fe33c7d36984c7c0c34ac79959259e928e85517186eff4df6b2b4305180d0f86",
+  "target_id": "proposition"
+}
