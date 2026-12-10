@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-155647-5D41-StockeA084068PellGreatestCommonDivisor",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$, $b(n)$ and $c(n)$ be the terms at index $n$ of OEIS A084068, A001108 and A001109, respectively. Prove that\n$$\\gcd(b(n),c(n))=a(n) \\qquad \\text{for every integer } n\\ge 1.$$",
+          "title": "Stocke’s OEIS A084068 greatest common divisor conjecture",
+          "value": "The conjecture gives an exact formula for the greatest common divisor of corresponding terms of two sequences that relate squares and triangular numbers. The parity of the index determines whether that divisor is a Pell number or a companion Pell number."
+        },
+        "zh": {
+          "statement": "设 $a(n)$、$b(n)$ 和 $c(n)$ 分别为 OEIS A084068、A001108 和 A001109 在下标 $n$ 处的项。证明对每个整数 $n\\ge 1$，都有\n$$\\gcd(b(n),c(n))=a(n).$$",
+          "title": "Stocke 的 OEIS A084068 最大公约数猜想",
+          "value": "这条猜想给出两个关联平方数与三角数的数列对应项的最大公约数。下标的奇偶性决定该公约数取相应的佩尔数还是伴随佩尔数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joseph A. Stocke"
+        ],
+        "locator": "FORMULA (%F), final line, “Conjecture: a(n) = gcd(A001108(n), A001109(n)).” OFFSET (%O) gives starting index 1.",
+        "path": "README.md",
+        "prior_credit": "Joseph A. Stocke posed the gcd equality on July 28, 2025. R. J. Mathar’s A084068 formula, Darin Stephenson and Alan Koch’s A001108 formula, and Lekraj Beedassy’s A001109 formula edited by Jon E. Schoenfield identify the sequences with the Pell expressions used in Lean. The Trureturing theorem pell_companion_gcd proves the normalized equality for every natural index.",
+        "revision": "f2a51d8b10aab27e9795e1104074f10b4e029ed8",
+        "sha256": "fe33c7d36984c7c0c34ac79959259e928e85517186eff4df6b2b4305180d0f86"
+      },
+      "state": "preparing",
+      "target_digest": "f0de54c318fd3fe021e699acc6ebf9406ce415a66f39f8f1a21ca432752195d4"
+    }
+  }
 }
